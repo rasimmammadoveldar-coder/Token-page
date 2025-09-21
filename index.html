@@ -1,11 +1,25 @@
 <!doctype html>
 <html>
-<head><meta charset="utf-8"><title>Set Token</title></head>
-<body>
+<head><meta charset="utf-8"><title>SCADA + Token</title></head>
+<body style="margin:0; padding:0; height:100vh; overflow:hidden;">
+<h2 style="color:green; text-align:center;">✅ Token установлен, ниже загружается SCADA</h2>
+<iframe id="scadaFrame" src="https://asutp.nsa.az" style="width:100%; height:90%; border:none;"></iframe>
+
 <script>
-var t="eyJ1aWQiOiI1RUNFOEFBMS1GM0QyLTRDQTgtODI1RS1DRDcxN0Q3RjMwOUIiLCJkYXRlIjoiMjAyNS0wMS0xNyAxMToyODoxOSIsInN5cyI6IldpbjMyIiwibmFtZSI6IjUifQ==";
+var t = "eyJ1aWQiOiI1RUNFOEFBMS1GM0QyLTRDQTgtODI1RS1DRDcxN0Q3RjMwOUIiLCJkYXRlIjoiMjAyNS0wMS0xNyAxMToyODoxOSIsInN5cyI6IldpbjMyIiwibmFtZSI6IjUifQ==";
+
 try { localStorage.setItem("token", t); } catch(e) {}
-document.body.innerHTML="<h2 style='color:green'>✅ Token установлен в localStorage</h2><p>Теперь открой <a href='https://asutp.nsa.az'>SCADA</a> вручную.</p>";
+document.cookie = "token=" + encodeURIComponent(t) + "; path=/; max-age=31536000";
+
+// пробуем прописать токен прямо в iframe (может не дать CORS)
+document.getElementById("scadaFrame").onload = function(){
+  try {
+    this.contentWindow.localStorage.setItem("token", t);
+    console.log("✅ Token в iframe установлен");
+  } catch(e) {
+    console.warn("❌ Нет доступа к iframe (CORS)");
+  }
+};
 </script>
 </body>
 </html>
