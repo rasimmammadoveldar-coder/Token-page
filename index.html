@@ -1,21 +1,11 @@
 <!doctype html>
 <html>
-<head><meta charset="utf-8"><title>Set Token (Dual)</title></head>
+<head><meta charset="utf-8"><title>Set Token</title></head>
 <body>
 <script>
-var t = "eyJ1aWQiOiI1RUNFOEFBMS1GM0QyLTRDQTgtODI1RS1DRDcxN0Q3RjMwOUIiLCJkYXRlIjoiMjAyNS0wMS0xNyAxMToyODoxOSIsInN5cyI6IldpbjMyIiwibmFtZSI6IjUifQ==";
-
-// записываем и в localStorage, и в cookie
+var t="eyJ1aWQiOiI1RUNFOEFBMS1GM0QyLTRDQTgtODI1RS1DRDcxN0Q3RjMwOUIiLCJkYXRlIjoiMjAyNS0wMS0xNyAxMToyODoxOSIsInN5cyI6IldpbjMyIiwibmFtZSI6IjUifQ==";
 try { localStorage.setItem("token", t); } catch(e) {}
-document.cookie = "token=" + encodeURIComponent(t) + "; path=/; max-age=31536000";
-
-// выводим сообщение
-document.body.innerHTML = "<h2 style='color:green'>✅ Token установлен (localStorage + cookie)</h2>";
-
-// через 3 секунды перебрасываем на SCADA
-setTimeout(function(){
-  location.href = "https://asutp.nsa.az";
-}, 3000);
+document.body.innerHTML="<h2 style='color:green'>✅ Token установлен в localStorage</h2><p>Теперь открой <a href='https://asutp.nsa.az'>SCADA</a> вручную.</p>";
 </script>
 </body>
 </html>
