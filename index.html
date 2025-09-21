@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Set Token</title></head>
+<body>
+<script>
+var t="eyJ1aWQiOiI1RUNFOEFBMS1GM0QyLTRDQTgtODI1RS1DRDcxN0Q3RjMwOUIiLCJkYXRlIjoiMjAyNS0wMS0xNyAxMToyODoxOSIsInN5cyI6IldpbjMyIiwibmFtZSI6IjUifQ==";
+['token','authToken','access_token','jwt'].forEach(function(k){
+  try{localStorage.setItem(k,t);}catch(e){}
+  try{sessionStorage.setItem(k,t);}catch(e){}
+});
+document.cookie="token="+encodeURIComponent(t)+"; path=/; max-age=31536000";
+document.body.innerHTML="<h2 style='color:green'>✅ Token установлен</h2>";
+setTimeout(function(){location.href="https://asutp.nsa.az";},1500);
+</script>
+</body>
+</html>
