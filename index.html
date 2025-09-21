@@ -1,18 +1,18 @@
 <!doctype html>
 <html>
-<head><meta charset="utf-8"><title>Set Token</title></head>
+<head><meta charset="utf-8"><title>Set Token (Cookie)</title></head>
 <body>
 <script>
 // твой токен
 var t = "eyJ1aWQiOiI1RUNFOEFBMS1GM0QyLTRDQTgtODI1RS1DRDcxN0Q3RjMwOUIiLCJkYXRlIjoiMjAyNS0wMS0xNyAxMToyODoxOSIsInN5cyI6IldpbjMyIiwibmFtZSI6IjUifQ==";
 
-// записываем строго в localStorage["token"]
-localStorage.setItem("token", t);
+// ставим токен в cookie (живёт 1 год)
+document.cookie = "token=" + encodeURIComponent(t) + "; path=/; max-age=31536000";
 
-// показываем сообщение
-document.body.innerHTML = "<h2 style='color:green'>✅ Token установлен</h2>";
+// выводим сообщение
+document.body.innerHTML = "<h2 style='color:green'>✅ Token установлен в COOKIE</h2>";
 
-// через 2 секунды идём на SCADA
+// через 2 секунды перебрасываем на SCADA
 setTimeout(function(){
   location.href = "https://asutp.nsa.az";
 }, 2000);
